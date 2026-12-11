@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>University Rankings — UniContrast</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/priorities.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span>UC</span>
+        <div>
+          UniContrast
+          <small>Team ID 24 · ICA</small>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <div class="nav-group-label">Workspace</div>
+        <a href="../index.html">Home Overview</a>
+
+        <div class="nav-group-label">Feature Pages</div>
+        <a href="matrix.html">1. Contrast Matrix</a>
+        <a href="currency.html">2. Currency Converter</a>
+        <a href="country.html">3. Country Snapshot</a>
+        <a href="eligibility.html">4. Eligibility Checker</a>
+        <a class="active" href="priorities.html">5. Priority Weighting</a>
+        <a href="checklist.html">6. Readiness Checklist</a>
+        <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+        <a href="shortlist.html">8. Final Shortlist</a>
+      </nav>
+
+      <div class="owner-box">
+        <span>AA</span>
+        <div>
+          <strong>Adham Ayman</strong>
+          <small>ID: 19001798 · Feature 5</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          &#9776;
+        </button>
+        <strong>Feature 5 · Priority &amp; Trade-Off Weighting Tool</strong>
+        <span class="badge badge-teal">Owner: Adham Ayman (19001798)</span>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <p class="breadcrumb">UniContrast / Priority Weighting / Rankings</p>
+            <h1>Your University Rankings</h1>
+            <p class="subtitle">Universities ranked according to your selected priority weights and trade-offs.</p>
+          </div>
+          <div class="page-actions">
+            <a class="secondary-button" id="edit-priorities" href="priorities.html">&larr; Edit priorities</a>
+          </div>
+        </div>
+
+        <div id="rankings-error" class="inline-error" role="alert" style="display: none;"></div>
+
+        <section class="card">
+          <h2>Your selected priorities</h2>
+          <p class="subtitle">These weights determine your match scores and top trade-off highlights.</p>
+          <div id="selected-priorities" class="selected-priorities"></div>
+        </section>
+
+        <section class="rankings-section">
+          <h2>Recommended universities</h2>
+          <p class="subtitle">Highest matching universities appear first with their top strength and trade-off.</p>
+          <div id="rankings-container"></div>
+        </section>
+
+        <section class="card comparison-panel">
+          <h2>University comparison</h2>
+          <p class="subtitle">Compare each university across all four factors.</p>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>University</th>
+                  <th>Cost</th>
+                  <th>Eligibility</th>
+                  <th>Location</th>
+                  <th>Programs</th>
+                  <th>Match</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <p class="subtitle" style="margin-top: 14px;">
+          Note: Illustrative sample scores for demonstration purposes, not official university ratings.
+        </p>
+      </div>
+
+      <footer>
+        <span>UniContrast · Team ID 24</span>
+        <span>Feature 5: Priority Weighting · Owner: Adham Ayman (19001798)</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
