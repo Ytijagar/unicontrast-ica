@@ -679,6 +679,10 @@ td {
   align-items: start;
 }
 
+.priority-panel {
+  margin-bottom: 0;
+}
+
 .priority-control {
   padding: 14px 0;
   border-bottom: 1px solid var(--border);
@@ -724,6 +728,13 @@ td {
 .total-box strong {
   font: 800 18px "Manrope", sans-serif;
   color: var(--navy);
+}
+
+.priority-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
 }
 
 .chart-panel {
@@ -790,6 +801,10 @@ td {
   margin-top: 14px;
 }
 
+.university-card {
+  margin-bottom: 0;
+}
+
 .university-card-header {
   display: flex;
   justify-content: space-between;
@@ -843,6 +858,7 @@ td {
 
 .factor-item strong {
   font-size: 15px;
+  font-weight: 700;
   color: var(--navy);
 }
 
@@ -1179,6 +1195,18 @@ footer,
   .summary-grid,
   .checklist-layout {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .university-card-header {
+    flex-direction: column;
+  }
+
+  .match-score {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
   }
 }
 
