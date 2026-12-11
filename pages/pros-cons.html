@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pros, Cons &amp; Dealbreakers — UniContrast</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span>UC</span>
+        <div>
+          UniContrast
+          <small>Team ID 24 · ICA</small>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <div class="nav-group-label">Workspace</div>
+        <a href="../index.html">Home Overview</a>
+
+        <div class="nav-group-label">Feature Pages</div>
+        <a href="matrix.html">1. Contrast Matrix</a>
+        <a href="currency.html">2. Currency Converter</a>
+        <a href="country.html">3. Country Snapshot</a>
+        <a href="eligibility.html">4. Eligibility Checker</a>
+        <a href="priorities.html">5. Priority Weighting</a>
+        <a href="checklist.html">6. Readiness Checklist</a>
+        <a class="active" href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+        <a href="shortlist.html">8. Final Shortlist</a>
+      </nav>
+
+      <div class="owner-box">
+        <span>MW</span>
+        <div>
+          <strong>Marwan Walid</strong>
+          <small>ID: 19002492 · Feature 7</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          &#9776;
+        </button>
+        <strong>Feature 7 · Pros, Cons &amp; Dealbreakers Comparison</strong>
+        <span class="badge badge-teal">Owner: Marwan Walid (19002492)</span>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <p class="breadcrumb">UniContrast / Pros, Cons &amp; Dealbreakers</p>
+            <h1>Pros, Cons &amp; Dealbreakers Comparison</h1>
+            <p class="subtitle">
+              Record and filter strengths, drawbacks, and non-negotiable dealbreakers per university.
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="secondary-button" href="../index.html">Back to Home</a>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="uniSelect">University</label>
+              <select id="uniSelect"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="noteType">Note Type</label>
+              <select id="noteType">
+                <option value="Pro">Pro</option>
+                <option value="Con">Con</option>
+                <option value="Dealbreaker">Dealbreaker</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="typeFilter">Filter View</label>
+              <select id="typeFilter">
+                <option value="All">All</option>
+                <option value="Pro">Pros</option>
+                <option value="Con">Cons</option>
+                <option value="Dealbreaker">Dealbreakers</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-top: 12px;">
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <label for="noteInput">Note (press Enter to add)</label>
+              <input id="noteInput" type="text" placeholder="Type a pro, con, or dealbreaker and press Enter..." />
+            </div>
+          </div>
+
+          <div style="margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+            <span id="notesSummary" class="subtitle" style="margin: 0;"></span>
+          </div>
+
+          <div id="errorBox" class="inline-error" role="alert" style="display: none;"></div>
+
+          <div class="table-wrapper" id="notesWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Note</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="notesBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>UniContrast · Team ID 24</span>
+        <span>Feature 7: Pros, Cons &amp; Dealbreakers · Owner: Marwan Walid (19002492)</span>
+      </footer>
+    </main>
+  </div>
+
+  <script src="../js/pros-cons.js"></script>
+</body>
+</html>
