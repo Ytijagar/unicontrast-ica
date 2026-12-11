@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eligibility Checker — UniContrast</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span>UC</span>
+        <div>
+          UniContrast
+          <small>Team ID 24 · ICA</small>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <div class="nav-group-label">Workspace</div>
+        <a href="../index.html">Home Overview</a>
+
+        <div class="nav-group-label">Feature Pages</div>
+        <a href="matrix.html">1. Contrast Matrix</a>
+        <a href="currency.html">2. Currency Converter</a>
+        <a href="country.html">3. Country Snapshot</a>
+        <a class="active" href="eligibility.html">4. Eligibility Checker</a>
+        <a href="priorities.html">5. Priority Weighting</a>
+        <a href="checklist.html">6. Readiness Checklist</a>
+        <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+        <a href="shortlist.html">8. Final Shortlist</a>
+      </nav>
+
+      <div class="owner-box">
+        <span>OF</span>
+        <div>
+          <strong>Omar Faramawy</strong>
+          <small>ID: 16007380 · Feature 4</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          &#9776;
+        </button>
+        <strong>Feature 4 · Admission Requirements &amp; Eligibility Checker</strong>
+        <span class="badge badge-teal">Owner: Omar Faramawy (16007380)</span>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <p class="breadcrumb">UniContrast / Eligibility Checker</p>
+            <h1>Admission Requirements &amp; Eligibility Checker</h1>
+            <p class="subtitle">
+              Enter your GPA or percentage score (0–100) to check admission thresholds, filter eligible options, and review required documents.
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="secondary-button" href="../index.html">Back to Home</a>
+          </div>
+        </div>
+
+        <section class="card">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="scoreInput">Your Score / Equivalent (%) [0–100]</label>
+              <input id="scoreInput" type="number" min="0" max="100" step="0.5" value="85" />
+            </div>
+
+            <div class="form-group">
+              <label for="uniFocus">Focus University to Inspect</label>
+              <select id="uniFocus"></select>
+            </div>
+
+            <div class="form-group">
+              <button class="primary-button" id="checkBtn" type="button" style="width: 100%;">
+                Check Eligibility
+              </button>
+            </div>
+          </div>
+
+          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
+            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">
+              <input type="checkbox" id="eligibleOnly" />
+              Eligible only
+            </label>
+            <span id="eligibilitySummary" class="subtitle" style="margin: 0;"></span>
+          </div>
+
+          <div id="errorBox" class="inline-error" role="alert" style="display: none;"></div>
+
+          <div class="table-wrapper" id="resultsWrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>University</th>
+                  <th>Min. Threshold</th>
+                  <th>Gap / Margin</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="eligibilityBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="docsCard">
+          <h2 id="docsHeading">Required Documents &amp; Prerequisites</h2>
+          <p class="subtitle" id="docsSubtext">Check off documents you already have ready.</p>
+          <div id="docList"></div>
+          <p id="docProgress" class="subtitle" style="margin-top: 12px;"></p>
+        </section>
+      </div>
+
+      <footer>
+        <span>UniContrast · Team ID 24</span>
+        <span>Feature 4: Eligibility Checker · Owner: Omar Faramawy (16007380)</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const PROGRAMS = [
+      {
+        name: "Cairo University",
+        minScore: 82,
+        docs: ["High school certificate / transcript", "National ID or passport", "Admission application form"]
+      },
+      {
+        name: "Ain Shams University",
+        minScore: 78,
+        docs: ["High school certificate / transcript", "Placement test registration", "Personal ID & photos"]
+      },
+      {
+        name: "Alexandria University",
+        minScore: 80,
+        docs: ["Official transcripts", "Proof of math/science background", "Valid ID or passport"]
+      },
+      {
+        name: "German International University (GIU)",
+        minScore: 86,
+        docs: ["Certified high school diploma", "English proficiency proof", "Statement / interview prep"]
+      }
+    ];
+
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+    const scoreInput = document.getElementById("scoreInput");
+    const uniFocus = document.getElementById("uniFocus");
+    const checkBtn = document.getElementById("checkBtn");
+    const eligibleOnly = document.getElementById("eligibleOnly");
+    const errorBox = document.getElementById("errorBox");
+    const resultsWrap = document.getElementById("resultsWrap");
+    const eligibilityBody = document.getElementById("eligibilityBody");
+    const eligibilitySummary = document.getElementById("eligibilitySummary");
+    const docsHeading = document.getElementById("docsHeading");
+    const docList = document.getElementById("docList");
+    const docProgress = document.getElementById("docProgress");
+
+    if (menuToggle && sidebar) {
+      menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+    }
+
+    PROGRAMS.forEach((prog) => {
+      uniFocus.add(new Option(prog.name, prog.name));
+    });
+    uniFocus.value = PROGRAMS[0].name;
+
+    function showError(message) {
+      errorBox.textContent = message;
+      errorBox.style.display = "block";
+      resultsWrap.style.display = "none";
+      eligibilitySummary.textContent = "";
+    }
+
+    function updateDocProgress() {
+      const boxes = docList.querySelectorAll('input[type="checkbox"]');
+      const checked = Array.from(boxes).filter((cb) => cb.checked).length;
+      docProgress.textContent = `Documents ready: ${checked} of ${boxes.length}`;
+    }
+
+    function renderDocuments(selectedName) {
+      const prog = PROGRAMS.find((item) => item.name === selectedName) || PROGRAMS[0];
+      docsHeading.textContent = `Required Documents — ${prog.name} (Min: ${prog.minScore}%)`;
+      docList.innerHTML = prog.docs
+        .map(
+          (doc, idx) => `
+            <label style="display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer;">
+              <input type="checkbox" class="doc-check" data-doc-index="${idx}" />
+              <span>${doc}</span>
+            </label>
+          `
+        )
+        .join("");
+
+      docList.querySelectorAll(".doc-check").forEach((cb) => {
+        cb.addEventListener("change", updateDocProgress);
+      });
+      updateDocProgress();
+    }
+
+    function renderEligibility() {
+      const rawValue = scoreInput.value.trim();
+      const score = Number(rawValue);
+
+      if (rawValue === "" || Number.isNaN(score) || score < 0 || score > 100) {
+        showError("Enter a score within the valid range (0 to 100).");
+        return;
+      }
+
+      errorBox.style.display = "none";
+      resultsWrap.style.display = "block";
+
+      const onlyEligible = eligibleOnly.checked;
+      const eligibleCount = PROGRAMS.filter((p) => score >= p.minScore).length;
+      const filtered = PROGRAMS.filter((p) => (!onlyEligible ? true : score >= p.minScore));
+
+      eligibilitySummary.textContent = `${filtered.length} shown · ${eligibleCount} of ${PROGRAMS.length} eligible at ${score}%`;
+
+      if (filtered.length === 0) {
+        eligibilityBody.innerHTML = `
+          <tr>
+            <td colspan="4">No universities meet this threshold for ${score}%.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      eligibilityBody.innerHTML = filtered
+        .map((prog) => {
+          const isEligible = score >= prog.minScore;
+          const diff = (score - prog.minScore).toFixed(1);
+          const marginText = isEligible ? `+${diff}% above` : `${diff}% below`;
+          const badge = isEligible
+            ? '<span class="badge badge-teal">Eligible</span>'
+            : '<span class="badge badge-amber">Check Threshold</span>';
+
+          return `
+            <tr>
+              <td><strong>${prog.name}</strong></td>
+              <td>${prog.minScore}%</td>
+              <td>${marginText}</td>
+              <td>${badge}</td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    checkBtn.addEventListener("click", renderEligibility);
+    scoreInput.addEventListener("input", renderEligibility);
+    eligibleOnly.addEventListener("change", renderEligibility);
+    uniFocus.addEventListener("change", () => renderDocuments(uniFocus.value));
+
+    renderEligibility();
+    renderDocuments(uniFocus.value);
+  </script>
+</body>
+</html>
