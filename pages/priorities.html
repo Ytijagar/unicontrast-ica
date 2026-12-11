@@ -57,7 +57,7 @@
             <p class="breadcrumb">UniContrast / Priority Weighting</p>
             <h1>Set Your Priorities</h1>
             <p class="subtitle">
-              Adjust weights across cost, eligibility, location, and programs to rank universities by your trade-offs.
+              Adjust weights across cost, eligibility, location, and programs (total must equal 100%) to rank universities.
             </p>
           </div>
           <div class="page-actions">
@@ -70,7 +70,7 @@
         <section class="priority-layout">
           <div class="card priority-panel">
             <h2>Your priorities</h2>
-            <p class="subtitle">Distribute 100 points across the four factors (each weight between 0 and 100).</p>
+            <p class="subtitle">Move each slider between 0% and 100% until your total equals 100%.</p>
 
             <div class="priority-control">
               <div class="slider-heading">
@@ -78,7 +78,7 @@
                 <strong id="cost-value">40%</strong>
               </div>
               <input type="range" id="cost" min="0" max="100" value="40" />
-              <p class="subtitle">How important are affordable tuition and expenses?</p>
+              <p class="subtitle">How important are affordable tuition and living expenses?</p>
             </div>
 
             <div class="priority-control">
@@ -87,7 +87,7 @@
                 <strong id="eligibility-value">30%</strong>
               </div>
               <input type="range" id="eligibility" min="0" max="100" value="30" />
-              <p class="subtitle">How important are admission requirements and thresholds?</p>
+              <p class="subtitle">How important are accessible admission thresholds?</p>
             </div>
 
             <div class="priority-control">
@@ -96,7 +96,7 @@
                 <strong id="location-value">20%</strong>
               </div>
               <input type="range" id="location" min="0" max="100" value="20" />
-              <p class="subtitle">How important is the campus city and setting?</p>
+              <p class="subtitle">How important is the campus city and environment?</p>
             </div>
 
             <div class="priority-control">
@@ -105,7 +105,7 @@
                 <strong id="programs-value">10%</strong>
               </div>
               <input type="range" id="programs" min="0" max="100" value="10" />
-              <p class="subtitle">How important are academic programs and tracks?</p>
+              <p class="subtitle">How important are specialized academic tracks?</p>
             </div>
 
             <div class="total-box">
@@ -113,7 +113,9 @@
               <strong id="total">100%</strong>
             </div>
 
-            <p id="priority-message" class="subtitle" style="margin-top: 10px;">Your priorities are ready!</p>
+            <p id="priority-message" class="subtitle" style="margin-top: 10px;">
+              Your priorities total 100% and are ready!
+            </p>
 
             <div class="priority-actions">
               <button id="reset-btn" class="secondary-button" type="button">Reset Weights</button>
@@ -123,7 +125,7 @@
 
           <div class="card chart-panel">
             <h2>Priority distribution</h2>
-            <p class="subtitle">Your factor weights visualized.</p>
+            <p class="subtitle">Live visual breakdown of your factor weights.</p>
             <div class="pie-chart" id="priority-chart"></div>
             <div class="chart-legend">
               <div><span class="legend-dot cost-dot"></span> Cost <strong id="chart-cost">40%</strong></div>
