@@ -27,7 +27,7 @@
         <a href="currency.html">2. Currency Converter</a>
         <a href="country.html">3. Country Snapshot</a>
         <a href="eligibility.html">4. Eligibility Checker</a>
-        <a class="active" href="priorities.html">5. Priority Weighting</a>
+        <a class="active" aria-current="page" href="priorities.html">5. Priority Weighting</a>
         <a href="checklist.html">6. Readiness Checklist</a>
         <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
         <a href="shortlist.html">8. Final Shortlist</a>
@@ -56,30 +56,27 @@
           <div>
             <p class="breadcrumb">UniContrast / Priority Weighting / Rankings</p>
             <h1>Your University Rankings</h1>
-            <p class="subtitle">Universities ranked according to your selected priority weights and trade-offs.</p>
+            <p class="subtitle">Ranked match scores and trade-off summaries based on your selected weights.</p>
           </div>
           <div class="page-actions">
-            <a class="secondary-button" id="edit-priorities" href="priorities.html">&larr; Edit priorities</a>
+            <a id="edit-priorities" class="secondary-button" href="priorities.html">&larr; Back to My Priorities</a>
+            <a class="secondary-button" href="../index.html">Home</a>
           </div>
         </div>
 
-        <div id="rankings-error" class="inline-error" role="alert" style="display: none;"></div>
-
         <section class="card">
-          <h2>Your selected priorities</h2>
-          <p class="subtitle">These weights determine your match scores and top trade-off highlights.</p>
+          <h2>Active Priority Weights</h2>
           <div id="selected-priorities" class="selected-priorities"></div>
+          <div id="rankings-error" class="inline-error" role="alert" style="display: none;"></div>
         </section>
 
         <section class="rankings-section">
-          <h2>Recommended universities</h2>
-          <p class="subtitle">Highest matching universities appear first with their top strength and trade-off.</p>
+          <h2>Ranked Universities</h2>
           <div id="rankings-container"></div>
         </section>
 
-        <section class="card comparison-panel">
-          <h2>University comparison</h2>
-          <p class="subtitle">Compare each university across all four factors.</p>
+        <section class="card">
+          <h2>Side-by-Side Score Breakdown</h2>
           <div class="table-wrapper">
             <table>
               <thead>
@@ -97,10 +94,6 @@
             </table>
           </div>
         </section>
-
-        <p class="subtitle" style="margin-top: 14px;">
-          Note: Illustrative sample scores for demonstration purposes, not official university ratings.
-        </p>
       </div>
 
       <footer>
