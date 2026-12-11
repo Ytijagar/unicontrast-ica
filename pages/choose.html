@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weigh the trade-offs · Unicontrast</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="logo" href="index.html">Unicontrast</a>
+      <ul>
+        <li><a href="index.html">Discover</a></li>
+        <li><a href="shortlist.html">My shortlist (6)</a></li>
+        <li><a href="compare.html">Compare</a></li>
+        <li><a href="choose.html" class="active">Student account</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ===== View 1: choose (screen 03) ===== -->
+    <section id="choose-view">
+      <h1>Weigh the trade-offs. Make a choice.</h1>
+      <p class="lead">Use the comparison highlights to choose one university and record your reasoning.</p>
+      <p><a href="compare.html" id="back-link">← Back to comparison</a></p>
+
+      <div id="too-few" class="box hidden">
+        <strong>Add at least 2 universities to compare first.</strong>
+        <p><a href="compare.html" class="btn">Go to Compare</a></p>
+      </div>
+
+      <div id="choose-content">
+        <h2>Best values by criterion</h2>
+        <div class="grid" id="best-cards"></div>
+        <p class="small" id="best-note"></p>
+
+        <section class="box">
+          <h2>What do you gain — and give up?</h2>
+          <ul id="gain-list"></ul>
+        </section>
+
+        <div class="two-col">
+          <section class="box">
+            <h2>1. Pick your provisional choice</h2>
+            <p class="small">Choose one. You can change it later.</p>
+            <form id="options"></form>
+          </section>
+
+          <section class="box">
+            <h2>2. Record your reasoning</h2>
+            <label for="notes"><strong>Notes</strong></label>
+            <textarea id="notes" placeholder="Why does this university fit you best?"></textarea>
+            <p><strong id="selected-label">Selected: none</strong></p>
+            <p class="small" id="draft-msg">No changes yet.</p>
+            <div class="button-row">
+              <button class="btn primary" id="save-btn">Save</button>
+              <button class="btn" id="cancel-btn">Cancel</button>
+            </div>
+            <p class="small">Save stores your choice and notes to your account for your next login.</p>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== View 2: saved record (screen 04) ===== -->
+    <section id="saved-view" class="hidden">
+      <h1>Your provisional choice is saved</h1>
+
+      <div id="banner" class="success hidden">
+        <strong>✓ <span id="banner-title"></span></strong>
+        <div id="banner-text"></div>
+      </div>
+
+      <p><a href="compare.html">← Back to comparison</a></p>
+
+      <section class="box">
+        <div class="toolbar">
+          <span class="small"><strong>YOUR PROVISIONAL CHOICE</strong></span>
+          <span class="small">Saved to your account</span>
+        </div>
+        <h2 id="saved-name" style="font-size:1.5rem"></h2>
+        <p class="small" id="saved-meta"></p>
+        <div class="stats" id="saved-stats"></div>
+        <strong>Your saved notes</strong>
+        <div class="saved-notes" id="saved-notes"></div>
+        <p class="small">Latest saved choice and notes appear here again after you sign in.</p>
+        <div class="button-row">
+          <button class="btn primary" id="edit-btn">Edit choice &amp; notes</button>
+          <a class="btn" href="compare.html">Back to comparison</a>
+        </div>
+      </section>
+
+      <section class="box">
+        <h2>Your trade-off at a glance</h2>
+        <p id="glance"></p>
+      </section>
+
+      <section class="box">
+        <strong>Still provisional — no application has been submitted.</strong>
+        <p class="small">To change your decision, edit your choice, select another university, update your notes and Save. Only one provisional choice is kept.</p>
+      </section>
+    </section>
+  </main>
+
+  <footer>Unicontrast · Illustrative universities and example data only.</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/choose.js"></script>
+</body>
+</html>
