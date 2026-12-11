@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniContrast – Campus Regions</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/styles.css">
+  <script src="../js/country.js" defer></script>
+</head>
+<body>
+<div class="app">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="../index.html">
+      <span aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>
+        </svg>
+      </span>
+      <div>UniContrast<small>Team ID 24 · ICA</small></div>
+    </a>
+
+    <nav aria-label="Main navigation">
+      <div class="nav-group-label">Workspace</div>
+      <a href="../index.html">Home Overview</a>
+
+      <div class="nav-group-label">Feature Pages</div>
+      <a href="matrix.html">1. Contrast Matrix</a>
+      <a href="currency.html">2. Currency Converter</a>
+      <a href="country.html" class="active" aria-current="page">3. Country Snapshot</a>
+      <a href="eligibility.html">4. Eligibility Checker</a>
+      <a href="priorities.html">5. Priority Weighting</a>
+      <a href="checklist.html">6. Readiness Checklist</a>
+      <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+      <a href="shortlist.html">8. Final Shortlist</a>
+    </nav>
+
+    <div class="shortlist-box">
+      <strong>3 universities shortlisted</strong>
+      <p>Keep comparing to make your final choice.</p>
+      <a href="shortlist.html" id="shortlistLink">View shortlist →</a>
+    </div>
+
+    <div class="owner-box">
+      <span aria-hidden="true">AM</span>
+      <div><strong>Abdallah Mohammed</strong><small>ID: 19005473 · Feature 3</small></div>
+    </div>
+  </aside>
+
+  <div class="main">
+
+    <header class="topbar">
+      <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">&#9776;</button>
+      <div class="search-container">
+        <label for="searchInput" class="sr-only">Search regions or campus details</label>
+        <input type="search" id="searchInput" placeholder="Search regions, languages, or campus types">
+        <kbd aria-hidden="true">Ctrl K</kbd>
+      </div>
+      <div class="user">
+        <button type="button" id="bellBtn" class="bell" aria-label="Notifications">🔔</button>
+        <span class="avatar" aria-hidden="true">AM</span>
+        <div><strong>Abdallah Mohammed</strong><small>19005473 · Feature 3</small></div>
+      </div>
+    </header>
+
+    <main class="content">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="../index.html">UniContrast</a></li>
+          <li>Campus Country &amp; Region Snapshot</li>
+        </ol>
+      </nav>
+      <span class="tag">Feature 3 · Owner: Abdallah Mohammed (19005473)</span>
+
+      <section class="title-row">
+        <div>
+          <h1 class="title">Campus Country &amp; Region Snapshot</h1>
+          <p class="subtitle">Compare country, language, currency, and campus context.</p>
+        </div>
+        <button type="button" id="saveBtn" class="btn-primary">Save progress</button>
+      </section>
+
+      <p id="status" class="status" role="status"></p>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Campus regions workspace</h2>
+            <p>Select a region to inspect details, filter by campus type, or search by keyword.</p>
+          </div>
+          <button type="button" id="prefsBtn" class="btn-ghost" aria-expanded="false" aria-controls="prefsPanel">Adjust preferences</button>
+        </div>
+
+        <form id="prefsPanel" class="prefs" hidden>
+          <fieldset>
+            <legend>Show campus types</legend>
+            <label><input type="checkbox" name="campus" value="Urban" checked> Urban</label>
+            <label><input type="checkbox" name="campus" value="Coastal" checked> Coastal</label>
+            <label><input type="checkbox" name="campus" value="Metropolitan" checked> Metropolitan</label>
+          </fieldset>
+          <button type="reset" class="btn-ghost">Reset</button>
+        </form>
+
+        <ol id="regionList" class="regions">
+          <li class="region">
+            <a href="#cairo">
+              <span class="num">1</span>
+              <div>
+                <h3>Cairo, Egypt</h3>
+                <p>Arabic · Egyptian Pound · Urban campus</p>
+              </div>
+            </a>
+          </li>
+          <li class="region">
+            <a href="#alexandria">
+              <span class="num">2</span>
+              <div>
+                <h3>Alexandria, Egypt</h3>
+                <p>Arabic · Egyptian Pound · Coastal campus</p>
+              </div>
+            </a>
+          </li>
+          <li class="region">
+            <a href="#giza">
+              <span class="num">3</span>
+              <div>
+                <h3>Giza, Egypt</h3>
+                <p>Arabic · Egyptian Pound · Metropolitan campus</p>
+              </div>
+            </a>
+          </li>
+        </ol>
+        <p id="noResults" class="no-results" hidden>No regions match your search or preferences.</p>
+
+        <aside class="insight" aria-labelledby="insightTitle">
+          <strong id="insightTitle">Personalized insight</strong>
+          <p id="insightText">Based on your profile and saved preferences, your options are ready for a deeper review.</p>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>UniContrast · Team ID 24</p>
+      <p>Feature 3: Campus Country &amp; Region Snapshot · Owner: Abdallah Mohammed (19005473)</p>
+    </footer>
+  </div>
+</div>
+
+</body>
+</html>
