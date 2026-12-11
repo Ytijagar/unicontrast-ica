@@ -1,21 +1,4 @@
-
-
-document.addEventListener("DOMContentLoaded", () => {
-  const ids = ["cost", "eligibility", "location", "programs"];
-
-  const labels = {
-    cost: "Cost",
-    eligibility: "Eligibility",
-    location: "Location",
-    programs: "Programs"
-  };
-
-  const tradeOffNotes = {
-    cost: "Higher weight favors lower tuition & living cost; trade-off is potential campus/program compromises.",
-    eligibility: "Higher weight favors accessible entry thresholds; trade-off is potentially narrower program prestige.",
-    location: "Higher weight favors preferred city/setting; trade-off is potentially higher cost or stricter entry.",
-    programs: "Higher weight favors specialized tracks; trad…
-[10:26 PM, 12/11/2026] Ahmed 3adel: // Feature 5: Priority & Trade-Off Weighting Tool
+// Feature 5: Priority & Trade-Off Weighting Tool
 // Owner: Adham Ayman (19001798)
 
 document.addEventListener("DOMContentLoaded", () => {
