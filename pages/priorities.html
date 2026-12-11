@@ -1,1 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priority Weighting — UniContrast</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <script src="../js/priorities.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span>UC</span>
+        <div>
+          UniContrast
+          <small>Team ID 24 · ICA</small>
+        </div>
+      </a>
 
+      <nav aria-label="Main navigation">
+        <div class="nav-group-label">Workspace</div>
+        <a href="../index.html">Home Overview</a>
+
+        <div class="nav-group-label">Feature Pages</div>
+        <a href="matrix.html">1. Contrast Matrix</a>
+        <a href="currency.html">2. Currency Converter</a>
+        <a href="country.html">3. Country Snapshot</a>
+        <a href="eligibility.html">4. Eligibility Checker</a>
+        <a class="active" aria-current="page" href="priorities.html">5. Priority Weighting</a>
+        <a href="checklist.html">6. Readiness Checklist</a>
+        <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+        <a href="shortlist.html">8. Final Shortlist</a>
+      </nav>
+
+      <div class="owner-box">
+        <span>AA</span>
+        <div>
+          <strong>Adham Ayman</strong>
+          <small>ID: 19001798 · Feature 5</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          &#9776;
+        </button>
+        <strong>Feature 5 · Priority &amp; Trade-Off Weighting Tool</strong>
+        <span class="badge badge-teal">Owner: Adham Ayman (19001798)</span>
+      </header>
+
+      <div class="content">
+        <div class="page-head">
+          <div>
+            <p class="breadcrumb">UniContrast / Priority Weighting</p>
+            <h1>Set Your Priorities</h1>
+            <p class="subtitle">
+              Adjust weights across cost, eligibility, location, and programs (total must equal 100%) to rank universities.
+            </p>
+          </div>
+          <div class="page-actions">
+            <a class="secondary-button" href="../index.html">Back to Home</a>
+          </div>
+        </div>
+
+        <div id="errorBox" class="inline-error" role="alert" style="display: none;"></div>
+
+        <section class="priority-layout">
+          <div class="card priority-panel">
+            <h2>Your priorities</h2>
+            <p class="subtitle">Move each slider between 0% and 100% until your total equals 100%.</p>
+
+            <div class="priority-control">
+              <div class="slider-heading">
+                <label for="cost">Cost</label>
+                <strong id="cost-value">40%</strong>
+              </div>
+              <input type="range" id="cost" min="0" max="100" value="40" />
+              <p class="subtitle">How important are affordable tuition and living expenses?</p>
+            </div>
+
+            <div class="priority-control">
+              <div class="slider-heading">
+                <label for="eligibility">Eligibility</label>
+                <strong id="eligibility-value">30%</strong>
+              </div>
+              <input type="range" id="eligibility" min="0" max="100" value="30" />
+              <p class="subtitle">How important are accessible admission thresholds?</p>
+            </div>
+
+            <div class="priority-control">
+              <div class="slider-heading">
+                <label for="location">Location</label>
+                <strong id="location-value">20%</strong>
+              </div>
+              <input type="range" id="location" min="0" max="100" value="20" />
+              <p class="subtitle">How important is the campus city and environment?</p>
+            </div>
+
+            <div class="priority-control">
+              <div class="slider-heading">
+                <label for="programs">Programs</label>
+                <strong id="programs-value">10%</strong>
+              </div>
+              <input type="range" id="programs" min="0" max="100" value="10" />
+              <p class="subtitle">How important are specialized academic tracks?</p>
+            </div>
+
+            <div class="total-box">
+              <span>Total priority points</span>
+              <strong id="total">100%</strong>
+            </div>
+
+            <p id="priority-message" class="subtitle" style="margin-top: 10px;">
+              Your priorities total 100% and are ready!
+            </p>
+
+            <div class="priority-actions">
+              <button id="reset-btn" class="secondary-button" type="button">Reset Weights</button>
+              <button id="calculate-btn" class="primary-button" type="button">View University Rankings &rarr;</button>
+            </div>
+          </div>
+
+          <div class="card chart-panel">
+            <h2>Priority distribution</h2>
+            <p class="subtitle">Live visual breakdown of your factor weights.</p>
+            <div class="pie-chart" id="priority-chart"></div>
+            <div class="chart-legend">
+              <div><span class="legend-dot cost-dot"></span> Cost <strong id="chart-cost">40%</strong></div>
+              <div><span class="legend-dot eligibility-dot"></span> Eligibility <strong id="chart-eligibility">30%</strong></div>
+              <div><span class="legend-dot location-dot"></span> Location <strong id="chart-location">20%</strong></div>
+              <div><span class="legend-dot programs-dot"></span> Programs <strong id="chart-programs">10%</strong></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <footer>
+        <span>UniContrast · Team ID 24</span>
+        <span>Feature 5: Priority Weighting · Owner: Adham Ayman (19001798)</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
