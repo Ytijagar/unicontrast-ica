@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cost Converter | UniContrast</title>
+<link rel="stylesheet" href="../css/styles.css">
+<script src="../js/currency.js" defer>
+</script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="../index.html">
+<span>UC</span>
+<div>UniContrast<small>Team ID 24 · ICA</small>
+</div>
+</a>
+  <nav aria-label="Main navigation">
+    <div class="nav-group-label">Workspace</div>
+    <a href="../index.html">Home Overview</a>
+    <div class="nav-group-label">Feature Pages</div>
+    <a href="matrix.html">1. Contrast Matrix</a>
+    <a class="active" href="currency.html" aria-current="page">2. Currency Converter</a>
+    <a href="country.html">3. Country Snapshot</a>
+    <a href="eligibility.html">4. Eligibility Checker</a>
+    <a href="priorities.html">5. Priority Weighting</a>
+    <a href="checklist.html">6. Readiness Checklist</a>
+    <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+    <a href="shortlist.html">8. Final Shortlist</a>
+  </nav>
+  <div class="owner-box">
+<span>LA</span>
+<div>
+<strong>Lana Ahmed</strong>
+<small>Feature 2</small>
+</div>
+</div>
+</aside>
+<main>
+<header class="topbar">
+<button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+<strong>Currency Converter</strong>
+<span class="badge badge-teal">Owner: Lana Ahmed</span>
+</header>
+<div class="content">
+<div class="page-head">
+<div>
+<p class="breadcrumb">UniContrast / Currency Converter</p>
+<h1>Tuition &amp; Cost-of-Living Converter</h1>
+<p class="subtitle">Estimate your annual study expenses in your preferred currency.</p>
+</div>
+<div class="page-actions" style="flex-shrink:0">
+<a class="secondary-button" href="../index.html">Back to Home</a>
+</div>
+</div>
+<section class="welcome-card">
+<span>Plan your future</span>
+<h2>Understand the real cost of studying abroad</h2>
+<p>Calculate your tuition and living expenses using current available exchange rates.</p>
+</section>
+<section class="card">
+<h2>01. Input &amp; Conversion</h2>
+<p class="subtitle">Enter your estimated university expenses.</p>
+<form id="converterForm" novalidate style="margin-top:20px">
+<div class="form-grid">
+<div class="form-group">
+<label for="tuition">Annual Tuition Amount</label>
+<input type="number" id="tuition" min="0.01" step="any" placeholder="e.g. 24000">
+</div>
+<div class="form-group">
+<label for="living">Estimated Living Expenses</label>
+<input type="number" id="living" min="0.01" step="any" placeholder="e.g. 1500">
+</div>
+<div class="form-group">
+<label for="frequency">Living Expense Frequency</label>
+<select id="frequency">
+<option value="monthly">Monthly</option>
+<option value="annual">Annually</option>
+</select>
+</div>
+<div class="form-group">
+<label for="baseCurrency">Base Currency</label>
+<select id="baseCurrency">
+</select>
+</div>
+<div class="form-group">
+<label for="targetCurrency">Target Currency</label>
+<select id="targetCurrency">
+</select>
+</div>
+<div class="form-group">
+<button type="submit" class="primary-button" id="convertButton" style="width:100%">Convert Costs</button>
+</div>
+<div class="form-group">
+<button type="reset" class="secondary-button" style="width:100%">Reset</button>
+</div>
+</div>
+<div id="errorMessage" class="inline-error" role="alert" hidden>
+</div>
+</form>
+</section>
+<section class="card" style="margin-top:24px">
+<h2>02. Side-by-Side Cost Breakdown</h2>
+<p class="subtitle">Estimated annual study costs.</p>
+<div class="api-box" aria-live="polite">
+<strong>Exchange Rate</strong>
+<p id="exchangeRate" style="margin-top:8px">No conversion yet.</p>
+<p id="lastUpdated" class="subtitle">
+</p>
+</div>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr>
+<th>Cost Item</th>
+<th>Original Amount</th>
+<th>Converted Amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Annual Tuition</td>
+<td id="originalTuition">—</td>
+<td id="convertedTuition">—</td>
+</tr>
+<tr>
+<td>Living Expenses (12 Months)</td>
+<td id="originalLiving">—</td>
+<td id="convertedLiving">—</td>
+</tr>
+<tr style="background:var(--teal-light)">
+<td>
+<strong>Total Estimated Cost / Year</strong>
+</td>
+<td>
+<strong id="originalTotal">—</strong>
+</td>
+<td>
+<strong id="convertedTotal">—</strong>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="subtitle" style="margin-top:14px">Total cost includes annual tuition and annual living expenses. Exchange rates may fluctuate and do not include bank or transfer fees.</p>
+</section>
+</div>
+<footer>
+<span>UniContrast · Team ID 24</span>
+<span>Exchange rate data: <a href="https://www.exchangerate-api.com/" target="_blank" rel="noopener noreferrer">ExchangeRate-API</a>
+</span>
+</footer>
+</main>
+</div>
+</body>
+</html>
