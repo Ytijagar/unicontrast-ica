@@ -50,23 +50,36 @@ const errorBox = document.getElementById("errorBox");
 const resultsWrap = document.getElementById("resultsWrap");
 const eligibilityBody = document.getElementById("eligibilityBody");
 const eligibilitySummary = document.getElementById("eligibilitySummary");
+const docsCard = document.getElementById("docsCard");
 const docsHeading = document.getElementById("docsHeading");
 const docList = document.getElementById("docList");
 const docProgress = document.getElementById("docProgress");
 
-if (menuToggle && sidebar) {
-  menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+let hasChecked = false;
+
+if (resultsWrap) {
+  resultsWrap.style.display = "none";
+}
+if (docsCard) {
+  docsCard.style.display = "none";
 }
 
+if (menuToggle && sidebar) {
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+}
+
+uniFocus.add(new Option("-- Choose University --", ""));
 PROGRAMS.forEach((prog) => {
   uniFocus.add(new Option(prog.name, prog.name));
 });
-uniFocus.value = PROGRAMS[0].name;
 
 function showError(message) {
   errorBox.textContent = message;
   errorBox.style.display = "block";
   resultsWrap.style.display = "none";
+  docsCard.style.display = "none";
   eligibilitySummary.textContent = "";
 }
 
@@ -77,7 +90,13 @@ function updateDocProgress() {
 }
 
 function renderDocuments(selectedName) {
-  const prog = PROGRAMS.find((item) => item.name === selectedName) || PROGRAMS[0];
+  const prog = PROGRAMS.find((item) => item.name === selectedName);
+  if (!prog) {
+    docsCard.style.display = "none";
+    return;
+  }
+
+  docsCard.style.display = "block";
   docsHeading.textContent = `Required Documents — ${prog.name} (Min: ${prog.minScore}%)`;
   docList.innerHTML = prog.docs
     .map(
@@ -105,6 +124,7 @@ function renderEligibility() {
     return;
   }
 
+  hasChecked = true;
   errorBox.style.display = "none";
   resultsWrap.style.display = "block";
 
@@ -120,34 +140,35 @@ function renderEligibility() {
         <td colspan="4">No universities meet this threshold for ${score}%.</td>
       </tr>
     `;
-    return;
+  } else {
+    eligibilityBody.innerHTML = filtered
+      .map((prog) => {
+        const isEligible = score >= prog.minScore;
+        const diff = (score - prog.minScore).toFixed(1);
+        const marginText = isEligible ? `+${diff}% above` : `${diff}% below`;
+        const badge = isEligible
+          ? '<span class="badge badge-teal">Eligible</span>'
+          : '<span class="badge badge-amber">Check Threshold</span>';
+
+        return `
+          <tr>
+            <td><strong>${prog.name}</strong></td>
+            <td>${prog.minScore}%</td>
+            <td>${marginText}</td>
+            <td>${badge}</td>
+          </tr>
+        `;
+      })
+      .join("");
   }
 
-  eligibilityBody.innerHTML = filtered
-    .map((prog) => {
-      const isEligible = score >= prog.minScore;
-      const diff = (score - prog.minScore).toFixed(1);
-      const marginText = isEligible ? `+${diff}% above` : `${diff}% below`;
-      const badge = isEligible
-        ? '<span class="badge badge-teal">Eligible</span>'
-        : '<span class="badge badge-amber">Check Threshold</span>';
-
-      return `
-        <tr>
-          <td><strong>${prog.name}</strong></td>
-          <td>${prog.minScore}%</td>
-          <td>${marginText}</td>
-          <td>${badge}</td>
-        </tr>
-      `;
-    })
-    .join("");
+  renderDocuments(uniFocus.value);
 }
 
 checkBtn.addEventListener("click", renderEligibility);
-scoreInput.addEventListener("input", renderEligibility);
-eligibleOnly.addEventListener("change", renderEligibility);
-uniFocus.addEventListener("change", () => renderDocuments(uniFocus.value));
 
-renderEligibility();
-renderDocuments(uniFocus.value);
+eligibleOnly.addEventListener("change", () => {
+  if (hasChecked) {
+    renderEligibility();
+  }
+});
