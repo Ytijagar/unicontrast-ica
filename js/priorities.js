@@ -2,32 +2,45 @@
 // Owner: Adham Ayman (19001798)
 
 document.addEventListener("DOMContentLoaded", () => {
-  const ids = ["cost", "eligibility", "location", "programs"];
+  const FACTORS = ["cost", "eligibility", "location", "programs"];
+  const STORAGE_KEY = "unicontrast_priority_weights_v1";
 
-  const labels = {
+  const DEFAULT_WEIGHTS = {
+    cost: 40,
+    eligibility: 30,
+    location: 20,
+    programs: 10
+  };
+
+  const LABELS = {
     cost: "Cost",
     eligibility: "Eligibility",
     location: "Location",
     programs: "Programs"
   };
 
-  const tradeOffNotes = {
-    cost: "Higher weight favors lower tuition & living cost; trade-off is potential campus/program compromises.",
-    eligibility: "Higher weight favors accessible entry thresholds; trade-off is potentially narrower program prestige.",
-    location: "Higher weight favors preferred city/setting; trade-off is potentially higher cost or stricter entry.",
-    programs: "Higher weight favors specialized tracks; trade-off is potentially stricter admission or higher fees."
+  const TRADE_OFFS = {
+    cost: "Prioritizes lower tuition & living costs over campus prestige.",
+    eligibility: "Prioritizes achievable entry thresholds over selective tracks.",
+    location: "Prioritizes preferred city & setting over lower fees.",
+    programs: "Prioritizes specialized academic tracks over lower cost."
   };
 
-  const colors = ["#244F82", "#527DAA", "#8CA9C8", "#B9CBDD"];
+  const SLICE_COLORS = {
+    cost: "#244F82",
+    eligibility: "#527DAA",
+    location: "#8CA9C8",
+    programs: "#B9CBDD"
+  };
 
-  const universities = [
+  const UNIVERSITIES = [
     { name: "Cairo University", cost: 85, eligibility: 90, location: 80, programs: 95 },
     { name: "Ain Shams University", cost: 90, eligibility: 85, location: 85, programs: 88 },
-    { name: "Alexandria University", cost: 80, eligibility: 80, location: 95, programs: 85 }
+    { name: "Alexandria University", cost: 80, eligibility: 80, location: 95, programs: 85 },
+    { name: "German International University (GIU)", cost: 72, eligibility: 84, location: 88, programs: 94 }
   ];
 
-  const defaultWeights = { cost: 40, eligibility: 30, location: 20, programs: 10 };
-
+  // Mobile sidebar toggle
   const menuToggle = document.getElementById("menuToggle");
   const sidebar = document.getElementById("sidebar");
   if (menuToggle && sidebar) {
@@ -36,186 +49,216 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  function clampWeight(val) {
-    const num = Number(val);
-    if (!Number.isFinite(num)) return 0;
-    return Math.min(100, Math.max(0, Math.round(num)));
+  function sanitizeWeight(value) {
+    const n = Number(value);
+    if (!Number.isFinite(n)) return 0;
+    return Math.min(100, Math.max(0, Math.round(n)));
   }
 
-  function getWeights() {
+  function loadWeights() {
     const params = new URLSearchParams(window.location.search);
-    const weights = {};
-    ids.forEach((id) => {
-      weights[id] = params.has(id) ? clampWeight(params.get(id)) : defaultWeights[id];
-    });
-    return weights;
+    const hasQuery = FACTORS.some((key) => params.has(key));
+
+    if (hasQuery) {
+      const fromUrl = {};
+      FACTORS.forEach((key) => {
+        fromUrl[key] = sanitizeWeight(params.get(key));
+      });
+      return fromUrl;
+    }
+
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+      if (saved && typeof saved === "object") {
+        const fromStorage = {};
+        FACTORS.forEach((key) => {
+          fromStorage[key] = sanitizeWeight(saved[key]);
+        });
+        return fromStorage;
+      }
+    } catch (err) {
+      // Ignore storage read errors
+    }
+
+    return { ...DEFAULT_WEIGHTS };
   }
 
-  function makeQuery(weights) {
+  function persistWeights(weights) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(weights));
+    } catch (err) {
+      // Ignore storage write errors
+    }
+  }
+
+  function buildQueryString(weights) {
     const params = new URLSearchParams();
-    ids.forEach((id) => {
-      params.set(id, String(weights[id]));
-    });
+    FACTORS.forEach((key) => params.set(key, String(weights[key])));
     return params.toString();
   }
 
-  // SCREEN 1: SET YOUR PRIORITIES
-  const chart = document.getElementById("priority-chart");
-  if (chart) {
+  // =========================================================
+  // PAGE 1: SET YOUR PRIORITIES (pages/priorities.html)
+  // =========================================================
+  const pieChart = document.getElementById("priority-chart");
+  if (pieChart) {
     const errorBox = document.getElementById("errorBox");
-    const weights = getWeights();
+    const totalEl = document.getElementById("total");
+    const messageEl = document.getElementById("priority-message");
+    const calculateBtn = document.getElementById("calculate-btn");
+    const resetBtn = document.getElementById("reset-btn");
 
-    ids.forEach((id) => {
-      const slider = document.getElementById(id);
-      if (slider) {
-        slider.value = String(weights[id]);
-      }
+    const initialWeights = loadWeights();
+    FACTORS.forEach((key) => {
+      const input = document.getElementById(key);
+      if (input) input.value = String(initialWeights[key]);
     });
 
-    function showWeightError(msg) {
-      if (errorBox) {
-        errorBox.textContent = msg;
-        errorBox.style.display = "block";
-      }
+    function showError(text) {
+      if (!errorBox) return;
+      errorBox.textContent = text;
+      errorBox.style.display = "block";
     }
 
-    function clearWeightError() {
-      if (errorBox) {
-        errorBox.textContent = "";
-        errorBox.style.display = "none";
-      }
+    function hideError() {
+      if (!errorBox) return;
+      errorBox.textContent = "";
+      errorBox.style.display = "none";
     }
 
-    function updatePage() {
-      const currentWeights = {};
-      let total = 0;
+    function getCurrentSliderWeights() {
+      const weights = {};
+      FACTORS.forEach((key) => {
+        const input = document.getElementById(key);
+        weights[key] = input ? sanitizeWeight(input.value) : 0;
+      });
+      return weights;
+    }
 
-      ids.forEach((id) => {
-        const slider = document.getElementById(id);
-        if (!slider) return;
-        currentWeights[id] = clampWeight(slider.value);
-        total += currentWeights[id];
+    function renderPrioritiesUI() {
+      const weights = getCurrentSliderWeights();
+      const total = FACTORS.reduce((sum, key) => sum + weights[key], 0);
 
-        const valueEl = document.getElementById(${id}-value);
-        const chartLabelEl = document.getElementById(chart-${id});
-        if (valueEl) valueEl.textContent = ${currentWeights[id]}%;
-        if (chartLabelEl) chartLabelEl.textContent = ${currentWeights[id]}%;
+      // Update numbers next to sliders and in chart legend
+      FACTORS.forEach((key) => {
+        const valueLabel = document.getElementById(`${key}-value`);
+        const legendLabel = document.getElementById(`chart-${key}`);
+        if (valueLabel) valueLabel.textContent = `${weights[key]}%`;
+        if (legendLabel) legendLabel.textContent = `${weights[key]}%`;
       });
 
-      const totalElement = document.getElementById("total");
-      const message = document.getElementById("priority-message");
-      const calculateButton = document.getElementById("calculate-btn");
+      if (totalEl) {
+        totalEl.textContent = `${total}%`;
+        totalEl.style.color = total === 100 ? "var(--teal)" : "var(--error)";
+      }
 
-      if (totalElement) totalElement.textContent = ${total}%;
-
+      // Validation & status messaging
       if (total === 0) {
-        showWeightError("Set at least one priority weight above 0 to rank universities.");
-        if (message) message.textContent = "Weights must total 100% and cannot all be 0.";
-        if (calculateButton) calculateButton.disabled = true;
-      } else if (total === 100) {
-        clearWeightError();
-        if (message) message.textContent = "Your priorities are ready!";
-        if (calculateButton) calculateButton.disabled = false;
+        showError("Set at least one priority weight above 0 to rank universities.");
+        if (messageEl) messageEl.textContent = "All weights are 0%. Increase sliders to reach 100%.";
+        if (calculateBtn) calculateBtn.disabled = true;
+      } else if (total < 100) {
+        hideError();
+        if (messageEl) {
+          messageEl.textContent = `Current total is ${total}%. Add ${100 - total}% more to reach 100%.`;
+        }
+        if (calculateBtn) calculateBtn.disabled = true;
+      } else if (total > 100) {
+        showError(`Total is ${total}%. Reduce weights by ${total - 100}% so the total equals 100%.`);
+        if (messageEl) messageEl.textContent = "Weights must stay within 100% total before viewing rankings.";
+        if (calculateBtn) calculateBtn.disabled = true;
       } else {
-        clearWeightError();
-        if (message) message.textContent = Current total is ${total}%. Adjust weights to equal 100%.;
-        if (calculateButton) calculateButton.disabled = true;
+        hideError();
+        if (messageEl) messageEl.textContent = "Your priorities total 100% and are ready!";
+        if (calculateBtn) calculateBtn.disabled = false;
       }
 
-      let currentDeg = 0;
-      const sections = [];
+      // Update pie chart slices proportionally
+      if (total === 0) {
+        pieChart.style.background = "#E5EAF0";
+      } else {
+        const scale = total > 100 ? 360 / total : 3.6;
+        let angle = 0;
+        const stops = [];
 
-      ids.forEach((id, index) => {
-        const w = currentWeights[id] || 0;
-        const nextDeg = currentDeg + w * 3.6;
-        if (w > 0) {
-          sections.push(${colors[index]} ${currentDeg}deg ${nextDeg}deg);
-        }
-        currentDeg = nextDeg;
-      });
-
-      if (total < 100) {
-        sections.push(#E5EAF0 ${currentDeg}deg 360deg);
-      }
-
-      chart.style.background = conic-gradient(${sections.join(", ")});
-    }
-
-    ids.forEach((id) => {
-      const slider = document.getElementById(id);
-      if (!slider) return;
-
-      slider.addEventListener("input", () => {
-        const raw = Number(slider.value);
-        if (raw < 0 || raw > 100) {
-          showWeightError("Weights must stay within the allowed range (0–100).");
-        }
-
-        let otherTotal = 0;
-        ids.forEach((otherId) => {
-          if (otherId !== id) {
-            const otherSlider = document.getElementById(otherId);
-            if (otherSlider) otherTotal += clampWeight(otherSlider.value);
+        FACTORS.forEach((key) => {
+          const w = weights[key];
+          if (w > 0) {
+            const nextAngle = angle + w * scale;
+            stops.push(`${SLICE_COLORS[key]} ${angle.toFixed(1)}deg ${nextAngle.toFixed(1)}deg`);
+            angle = nextAngle;
           }
         });
 
-        const clamped = clampWeight(slider.value);
-        slider.value = String(Math.min(clamped, Math.max(0, 100 - otherTotal)));
-        updatePage();
-      });
+        if (total < 100) {
+          stops.push(`#E5EAF0 ${angle.toFixed(1)}deg 360deg`);
+        }
+
+        pieChart.style.background = `conic-gradient(${stops.join(", ")})`;
+      }
+
+      persistWeights(weights);
+    }
+
+    FACTORS.forEach((key) => {
+      const input = document.getElementById(key);
+      if (!input) return;
+      input.addEventListener("input", renderPrioritiesUI);
+      input.addEventListener("change", renderPrioritiesUI);
     });
 
-    const calculateButton = document.getElementById("calculate-btn");
-    if (calculateButton) {
-      calculateButton.addEventListener("click", () => {
-        const currentWeights = {};
-        ids.forEach((id) => {
-          const slider = document.getElementById(id);
-          currentWeights[id] = slider ? clampWeight(slider.value) : 0;
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        FACTORS.forEach((key) => {
+          const input = document.getElementById(key);
+          if (input) input.value = String(DEFAULT_WEIGHTS[key]);
         });
-        const total = Object.values(currentWeights).reduce((sum, v) => sum + v, 0);
+        hideError();
+        renderPrioritiesUI();
+      });
+    }
+
+    if (calculateBtn) {
+      calculateBtn.addEventListener("click", () => {
+        const weights = getCurrentSliderWeights();
+        const total = FACTORS.reduce((sum, key) => sum + weights[key], 0);
 
         if (total === 0) {
-          showWeightError("Set at least one priority weight above 0 to rank universities.");
+          showError("Set at least one priority weight above 0 to rank universities.");
           return;
         }
-        if (total === 100) {
-          window.location.href = university-rankings.html?${makeQuery(currentWeights)};
+        if (total !== 100) {
+          showError(`Total is ${total}%. Adjust weights to equal 100% before viewing rankings.`);
+          return;
         }
+
+        persistWeights(weights);
+        window.location.href = `university-rankings.html?${buildQueryString(weights)}`;
       });
     }
 
-    const resetButton = document.getElementById("reset-btn");
-    if (resetButton) {
-      resetButton.addEventListener("click", () => {
-        ids.forEach((id) => {
-          const slider = document.getElementById(id);
-          if (slider) slider.value = String(defaultWeights[id]);
-        });
-        clearWeightError();
-        updatePage();
-      });
-    }
-
-    updatePage();
+    renderPrioritiesUI();
   }
 
-  // SCREEN 2: UNIVERSITY RANKINGS
+  // =========================================================
+  // PAGE 2: UNIVERSITY RANKINGS (pages/university-rankings.html)
+  // =========================================================
   const rankingsContainer = document.getElementById("rankings-container");
   if (rankingsContainer) {
-    const weights = getWeights();
-    const totalWeight = ids.reduce((sum, id) => sum + weights[id], 0);
+    const weights = loadWeights();
+    const totalWeight = FACTORS.reduce((sum, key) => sum + weights[key], 0);
     const rankingsError = document.getElementById("rankings-error");
     const editLink = document.getElementById("edit-priorities");
+    const selectedPriorities = document.getElementById("selected-priorities");
+    const comparisonBody = document.getElementById("comparison-body");
 
     if (editLink) {
-      editLink.href = priorities.html?${makeQuery(weights)};
+      editLink.href = `priorities.html?${buildQueryString(weights)}`;
     }
 
-    const selectedPriorities = document.getElementById("selected-priorities");
     if (selectedPriorities) {
-      selectedPriorities.innerHTML = ids
-        .map((id) => <span class="badge badge-teal">${labels[id]}: ${weights[id]}%</span>)
+      selectedPriorities.innerHTML = FACTORS
+        .map((key) => `<span class="badge badge-teal">${LABELS[key]}: ${weights[key]}%</span>`)
         .join(" ");
     }
 
@@ -228,48 +271,43 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const results = universities.map((uni) => {
-      let totalScore = 0;
-      let strongestFactor = labels.cost;
-      let strongestId = "cost";
-      let highestContribution = -1;
+    const ranked = UNIVERSITIES.map((uni) => {
+      let weightedSum = 0;
+      let topKey = "cost";
+      let topContribution = -1;
 
-      ids.forEach((id) => {
-        const contribution = uni[id] * weights[id];
-        totalScore += contribution;
-        if (contribution > highestContribution) {
-          highestContribution = contribution;
-          strongestFactor = labels[id];
-          strongestId = id;
+      FACTORS.forEach((key) => {
+        const contribution = uni[key] * weights[key];
+        weightedSum += contribution;
+        if (contribution > topContribution) {
+          topContribution = contribution;
+          topKey = key;
         }
       });
 
       return {
         ...uni,
-        match: Math.round(totalScore / Math.max(1, totalWeight)),
-        strongestFactor,
-        tradeOffNote: tradeOffNotes[strongestId]
+        match: Math.round(weightedSum / totalWeight),
+        topLabel: LABELS[topKey],
+        tradeOff: TRADE_OFFS[topKey]
       };
-    });
+    }).sort((a, b) => b.match - a.match);
 
-    results.sort((a, b) => b.match - a.match);
-
-    rankingsContainer.innerHTML = results
+    rankingsContainer.innerHTML = ranked
       .map(
-        (uni, index) => `
+        (uni, idx) => `
           <div class="card university-card">
             <div class="university-card-header">
               <div>
-                <span class="badge badge-teal">#${index + 1}</span>
+                <span class="badge badge-teal">#${idx + 1}</span>
                 <h2>${uni.name}</h2>
-                <p class="subtitle"><strong>Top strength:</strong> ${uni.strongestFactor} &middot; ${uni.tradeOffNote}</p>
+                <p class="subtitle"><strong>Top strength:</strong> ${uni.topLabel} &middot; ${uni.tradeOff}</p>
               </div>
               <div class="match-score">
                 <strong>${uni.match}%</strong>
                 <span>Match</span>
               </div>
             </div>
-
             <div class="factor-grid">
               <div class="factor-item"><span>Cost</span><strong>${uni.cost}%</strong></div>
               <div class="factor-item"><span>Eligibility</span><strong>${uni.eligibility}%</strong></div>
@@ -281,13 +319,12 @@ document.addEventListener("DOMContentLoaded", () => {
       )
       .join("");
 
-    const comparisonBody = document.getElementById("comparison-body");
     if (comparisonBody) {
-      comparisonBody.innerHTML = results
+      comparisonBody.innerHTML = ranked
         .map(
-          (uni, index) => `
+          (uni, idx) => `
             <tr>
-              <td>#${index + 1}</td>
+              <td>#${idx + 1}</td>
               <td><strong>${uni.name}</strong></td>
               <td>${uni.cost}%</td>
               <td>${uni.eligibility}%</td>
