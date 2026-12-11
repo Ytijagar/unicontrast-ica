@@ -1,260 +1,138 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contrast Matrix — UniContrast</title>
-  <link rel="stylesheet" href="../css/styles.css" />
-</head>
-<body>
-  <div class="app">
-    <aside class="sidebar" id="sidebar">
-      <a class="brand" href="../index.html">
-        <span>UC</span>
-        <div>
-          UniContrast
-          <small>Team ID 24 · ICA</small>
-        </div>
-      </a>
+// Feature 1: Side-by-Side University Contrast Matrix
+// Owner: Ahmed Adel (16003910)
 
-      <nav aria-label="Main navigation">
-        <div class="nav-group-label">Workspace</div>
-        <a href="../index.html">Home Overview</a>
+const UNIVERSITIES = {
+  "Cairo University": {
+    tuition: "EGP 85,000 / year",
+    city: "Giza (Urban)",
+    focus: "Computer Science",
+    length: "4 years",
+    strength: "Research & broad academic heritage"
+  },
+  "Ain Shams University": {
+    tuition: "EGP 72,000 / year",
+    city: "Cairo (Urban)",
+    focus: "Computer Science",
+    length: "4 years",
+    strength: "Industry links & lower annual fee"
+  },
+  "Alexandria University": {
+    tuition: "EGP 78,000 / year",
+    city: "Alexandria (Coastal)",
+    focus: "Software Engineering",
+    length: "4 years",
+    strength: "Coastal campus & focused software track"
+  }
+};
 
-        <div class="nav-group-label">Feature Pages</div>
-        <a class="active" href="matrix.html">1. Contrast Matrix</a>
-        <a href="currency.html">2. Currency Converter</a>
-        <a href="country.html">3. Country Snapshot</a>
-        <a href="eligibility.html">4. Eligibility Checker</a>
-        <a href="priorities.html">5. Priority Weighting</a>
-        <a href="checklist.html">6. Readiness Checklist</a>
-        <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
-        <a href="shortlist.html">8. Final Shortlist</a>
-      </nav>
+const CRITERIA = [
+  { key: "tuition", label: "Annual Tuition" },
+  { key: "city", label: "Campus City & Setting" },
+  { key: "focus", label: "Degree Focus" },
+  { key: "length", label: "Program Length" },
+  { key: "strength", label: "Primary Strength" }
+];
 
-      <div class="owner-box">
-        <span>AA</span>
-        <div>
-          <strong>Ahmed Adel</strong>
-          <small>ID: 16003910 · Feature 1</small>
-        </div>
-      </div>
-    </aside>
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const selectA = document.getElementById("uniA");
+const selectB = document.getElementById("uniB");
+const compareBtn = document.getElementById("compareBtn");
+const contrastsOnly = document.getElementById("contrastsOnly");
+const errorBox = document.getElementById("errorBox");
+const tableWrap = document.getElementById("tableWrap");
+const headA = document.getElementById("headA");
+const headB = document.getElementById("headB");
+const matrixBody = document.getElementById("matrixBody");
+const summaryText = document.getElementById("summaryText");
 
-    <main>
-      <header class="topbar">
-        <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">
-          &#9776;
-        </button>
-        <strong>Feature 1 · Side-by-Side University Contrast Matrix</strong>
-        <span class="badge badge-teal">Owner: Ahmed Adel (16003910)</span>
-      </header>
+let hasCompared = false;
 
-      <div class="content">
-        <div class="page-head">
-          <div>
-            <p class="breadcrumb">UniContrast / Contrast Matrix</p>
-            <h1>Side-by-Side University Contrast Matrix</h1>
-            <p class="subtitle">
-              Select two universities to compare key criteria and highlight sharp contrasts.
-            </p>
-          </div>
-          <div class="page-actions">
-            <a class="secondary-button" href="../index.html">Back to Home</a>
-          </div>
-        </div>
+if (menuToggle && sidebar) {
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+}
 
-        <section class="card">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="uniA">University A</label>
-              <select id="uniA">
-                <option value="">-- Choose University A --</option>
-              </select>
-            </div>
+Object.keys(UNIVERSITIES).forEach((name) => {
+  selectA.add(new Option(name, name));
+  selectB.add(new Option(name, name));
+});
 
-            <div class="form-group">
-              <label for="uniB">University B</label>
-              <select id="uniB">
-                <option value="">-- Choose University B --</option>
-              </select>
-            </div>
+function showError(msg) {
+  errorBox.textContent = msg;
+  errorBox.style.display = "block";
+  tableWrap.style.display = "none";
+  summaryText.textContent = "";
+}
 
-            <div class="form-group">
-              <button class="primary-button" id="compareBtn" type="button" style="width: 100%;">
-                Compare Universities
-              </button>
-            </div>
-          </div>
+function renderMatrix() {
+  const a = selectA.value;
+  const b = selectB.value;
+  const onlyDiff = contrastsOnly.checked;
 
-          <div style="margin-top: 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
-            <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; cursor: pointer;">
-              <input type="checkbox" id="contrastsOnly" />
-              Show contrasts only
-            </label>
-            <span id="summaryText" class="subtitle" style="margin: 0;"></span>
-          </div>
+  if (!a || !b) {
+    showError("Please select two universities to compare.");
+    return;
+  }
 
-          <div id="errorBox" class="inline-error" role="alert" style="display: none;"></div>
+  if (a === b) {
+    showError("Please select two different universities to compare.");
+    return;
+  }
 
-          <div class="table-wrapper" id="tableWrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Criterion</th>
-                  <th id="headA">University A</th>
-                  <th id="headB">University B</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody id="matrixBody"></tbody>
-            </table>
-          </div>
-        </section>
-      </div>
+  hasCompared = true;
+  errorBox.style.display = "none";
+  tableWrap.style.display = "block";
+  headA.textContent = a;
+  headB.textContent = b;
 
-      <footer>
-        <span>UniContrast · Team ID 24</span>
-        <span>Feature 1: Contrast Matrix · Owner: Ahmed Adel (16003910)</span>
-      </footer>
-    </main>
-  </div>
+  const dataA = UNIVERSITIES[a];
+  const dataB = UNIVERSITIES[b];
+  let diffCount = 0;
 
-  <script>
-    const UNIVERSITIES = {
-      "Cairo University": {
-        tuition: "EGP 85,000 / year",
-        city: "Giza (Urban)",
-        focus: "Computer Science",
-        length: "4 years",
-        strength: "Research & broad academic heritage"
-      },
-      "Ain Shams University": {
-        tuition: "EGP 72,000 / year",
-        city: "Cairo (Urban)",
-        focus: "Computer Science",
-        length: "4 years",
-        strength: "Industry links & lower annual fee"
-      },
-      "Alexandria University": {
-        tuition: "EGP 78,000 / year",
-        city: "Alexandria (Coastal)",
-        focus: "Software Engineering",
-        length: "4 years",
-        strength: "Coastal campus & focused software track"
-      }
-    };
+  const rows = CRITERIA.filter((item) => {
+    const isDifferent = dataA[item.key] !== dataB[item.key];
+    if (isDifferent) diffCount++;
+    return !onlyDiff || isDifferent;
+  });
 
-    const CRITERIA = [
-      { key: "tuition", label: "Annual Tuition" },
-      { key: "city", label: "Campus City & Setting" },
-      { key: "focus", label: "Degree Focus" },
-      { key: "length", label: "Program Length" },
-      { key: "strength", label: "Primary Strength" }
-    ];
+  summaryText.textContent = `${rows.length} shown · ${diffCount} contrasting criteria`;
 
-    const menuToggle = document.getElementById("menuToggle");
-    const sidebar = document.getElementById("sidebar");
-    const selectA = document.getElementById("uniA");
-    const selectB = document.getElementById("uniB");
-    const compareBtn = document.getElementById("compareBtn");
-    const contrastsOnly = document.getElementById("contrastsOnly");
-    const errorBox = document.getElementById("errorBox");
-    const tableWrap = document.getElementById("tableWrap");
-    const headA = document.getElementById("headA");
-    const headB = document.getElementById("headB");
-    const matrixBody = document.getElementById("matrixBody");
-    const summaryText = document.getElementById("summaryText");
+  if (rows.length === 0) {
+    matrixBody.innerHTML = `
+      <tr>
+        <td colspan="4">No contrasting attributes found for this pair.</td>
+      </tr>
+    `;
+    return;
+  }
 
-    if (menuToggle && sidebar) {
-      menuToggle.addEventListener("click", () => {
-        sidebar.classList.toggle("open");
-      });
-    }
+  matrixBody.innerHTML = rows
+    .map((item) => {
+      const valA = dataA[item.key];
+      const valB = dataB[item.key];
+      const isDiff = valA !== valB;
+      const badge = isDiff
+        ? '<span class="badge badge-amber">Contrast</span>'
+        : '<span class="badge badge-teal">Same</span>';
 
-    Object.keys(UNIVERSITIES).forEach((name) => {
-      selectA.add(new Option(name, name));
-      selectB.add(new Option(name, name));
-    });
+      return `
+        <tr>
+          <td><strong>${item.label}</strong></td>
+          <td>${valA}</td>
+          <td>${valB}</td>
+          <td>${badge}</td>
+        </tr>
+      `;
+    })
+    .join("");
+}
 
-    selectA.value = "Cairo University";
-    selectB.value = "Ain Shams University";
+compareBtn.addEventListener("click", renderMatrix);
 
-    function showError(msg) {
-      errorBox.textContent = msg;
-      errorBox.style.display = "block";
-      tableWrap.style.display = "none";
-      summaryText.textContent = "";
-    }
-
-    function renderMatrix() {
-      const a = selectA.value;
-      const b = selectB.value;
-      const onlyDiff = contrastsOnly.checked;
-
-      if (!a || !b) {
-        showError("Please select two universities to compare.");
-        return;
-      }
-
-      if (a === b) {
-        showError("Please select two different universities to compare.");
-        return;
-      }
-
-      errorBox.style.display = "none";
-      tableWrap.style.display = "block";
-      headA.textContent = a;
-      headB.textContent = b;
-
-      const dataA = UNIVERSITIES[a];
-      const dataB = UNIVERSITIES[b];
-      let diffCount = 0;
-
-      const rows = CRITERIA.filter((item) => {
-        const isDifferent = dataA[item.key] !== dataB[item.key];
-        if (isDifferent) diffCount++;
-        return !onlyDiff || isDifferent;
-      });
-
-      summaryText.textContent = `${rows.length} shown · ${diffCount} contrasting criteria`;
-
-      if (rows.length === 0) {
-        matrixBody.innerHTML = `
-          <tr>
-            <td colspan="4">No contrasting attributes found for this pair.</td>
-          </tr>
-        `;
-        return;
-      }
-
-      matrixBody.innerHTML = rows
-        .map((item) => {
-          const valA = dataA[item.key];
-          const valB = dataB[item.key];
-          const isDiff = valA !== valB;
-          const badge = isDiff
-            ? '<span class="badge badge-amber">Contrast</span>'
-            : '<span class="badge badge-teal">Same</span>';
-
-          return `
-            <tr>
-              <td><strong>${item.label}</strong></td>
-              <td>${valA}</td>
-              <td>${valB}</td>
-              <td>${badge}</td>
-            </tr>
-          `;
-        })
-        .join("");
-    }
-
-    compareBtn.addEventListener("click", renderMatrix);
-    selectA.addEventListener("change", renderMatrix);
-    selectB.addEventListener("change", renderMatrix);
-    contrastsOnly.addEventListener("change", renderMatrix);
-
+contrastsOnly.addEventListener("change", () => {
+  if (hasCompared) {
     renderMatrix();
-  </script>
-</body>
-</html>
+  }
+});
