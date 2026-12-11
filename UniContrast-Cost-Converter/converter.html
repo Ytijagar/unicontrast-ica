@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cost Converter | UniContrast</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="converter.js" defer></script>
+</head>
+<body class="converter-page">
+  <header class="uc-header">
+    <a class="uc-brand" href="index.html">UniContrast</a>
+    <nav aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="search.html">University Search</a>
+      <a href="compare.html">Compare Universities</a>
+      <a href="converter.html" aria-current="page">Cost Converter</a>
+      <a href="admission.html">Admission Requirements</a>
+    </nav>
+  </header>
+
+  <main class="uc-main">
+    <h1>Tuition &amp; Cost-of-Living Currency Converter</h1>
+    <p class="uc-intro">Estimate annual study costs and compare your total commitment in another currency.</p>
+    <p class="uc-caption">Feature 2 — Lana Ahmed (19005829)</p>
+
+    <section class="uc-panel" aria-labelledby="input-title">
+      <h2 id="input-title">01 Input &amp; conversion</h2>
+      <form id="cost-form" novalidate>
+        <div class="uc-field">
+          <label for="tuition">Annual tuition amount</label>
+          <input type="number" id="tuition" min="0.01" step="0.01" value="24000" required aria-describedby="tuition-help tuition-error">
+          <small id="tuition-help">Per academic year, in the base currency.</small>
+          <span class="uc-error" id="tuition-error" aria-live="polite"></span>
+        </div>
+        <div class="uc-field">
+          <label for="living">Estimated living expenses</label>
+          <input type="number" id="living" min="0.01" step="0.01" value="1500" required aria-describedby="living-help living-error">
+          <small id="living-help">Include housing, meals, transport and essentials.</small>
+          <span class="uc-error" id="living-error" aria-live="polite"></span>
+        </div>
+        <div class="uc-field">
+          <label for="frequency">Living expense frequency</label>
+          <select id="frequency">
+            <option value="12">Monthly</option>
+            <option value="1">Annually</option>
+          </select>
+          <small>Monthly expenses × 12; annual amounts are used directly.</small>
+        </div>
+        <div class="uc-field">
+          <label for="base">Base currency</label>
+          <select id="base"></select>
+          <small>Currency of the original costs.</small>
+        </div>
+        <div class="uc-field">
+          <label for="target">Target currency</label>
+          <select id="target"></select>
+          <small>Currency for the converted estimate.</small>
+        </div>
+        <div class="uc-field uc-action">
+          <button type="submit" id="convert">Convert Costs</button>
+          <small>Estimate for one year (12 months).</small>
+        </div>
+      </form>
+    </section>
+
+    <section class="uc-results" aria-labelledby="results-title">
+      <h2 id="results-title">02 Side-by-side cost breakdown</h2>
+      <div class="uc-panel uc-rate" aria-live="polite">
+        <strong>Exchange rate: <span id="rate">—</span></strong>
+        <small id="rate-date">Source: Frankfurter API</small>
+        <p id="status" role="status">No conversion yet. Enter your costs and select Convert Costs.</p>
+      </div>
+      <div class="uc-table-wrap">
+        <table>
+          <thead><tr>
+            <th scope="col">Cost item</th>
+            <th scope="col" id="base-heading">Original amount — USD</th>
+            <th scope="col" id="target-heading">Converted amount — GBP</th>
+          </tr></thead>
+          <tbody>
+            <tr><th scope="row">Annual tuition</th><td id="tuition-original">—</td><td id="tuition-converted">—</td></tr>
+            <tr><th scope="row" id="living-label">Living expenses · 12 months</th><td id="living-original">—</td><td id="living-converted">—</td></tr>
+            <tr class="uc-total"><th scope="row">Total estimated commitment / year</th><td id="total-original">—</td><td id="total-converted">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="uc-caption">Total = annual tuition + annualized living expenses. Estimates exclude transfer fees and exchange-rate fluctuations.</p>
+    </section>
+
+    <section class="uc-panel uc-validation" aria-labelledby="validation-title">
+      <h2 id="validation-title">03 Validation / edge-case messages</h2>
+      <div class="uc-example-grid">
+        <article><h3>Zero or negative amount</h3><p>“Enter an amount greater than zero.”</p><small>Shown below an invalid amount.</small></article>
+        <article><h3>Amount left blank</h3><p>“Enter an amount to convert.”</p><small>The empty field is highlighted.</small></article>
+        <article><h3>Before conversion</h3><p>“No conversion yet. Enter your costs and select Convert Costs.”</p><small>Dashes are displayed instead of totals.</small></article>
+      </div>
+      <p class="uc-caption">If the exchange rate is unavailable, the page shows an error and does not display a converted total.</p>
+    </section>
+    <footer class="uc-caption">Exchange rates: <a href="https://frankfurter.dev/" target="_blank" rel="noopener noreferrer">Frankfurter</a>. Reference rates, not live trading quotes.</footer>
+  </main>
+</body>
+</html>
