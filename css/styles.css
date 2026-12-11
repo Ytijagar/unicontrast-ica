@@ -8,6 +8,10 @@
   padding: 0;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 :root {
   --navy: #0B1F3A;
   --navy-soft: #132E54;
@@ -50,8 +54,6 @@ select,
 textarea {
   font: inherit;
 }
-
-/* App Shell & Sidebar */
 
 .app {
   display: flex;
@@ -201,8 +203,6 @@ textarea {
   font-size: 11px;
   color: #B8C7D9;
 }
-
-/* Main Content Area */
 
 .app > main,
 .app > .main {
@@ -368,8 +368,6 @@ textarea {
   flex-wrap: wrap;
 }
 
-/* Cards, Forms, Buttons & Badges */
-
 .card,
 .panel {
   background: var(--white);
@@ -522,8 +520,6 @@ textarea {
   font-weight: 600;
 }
 
-/* Tables */
-
 .table-wrapper {
   width: 100%;
   overflow-x: auto;
@@ -550,8 +546,6 @@ td {
   padding: 12px;
   border-bottom: 1px solid var(--border);
 }
-
-/* Feature 3: Campus Country & Region Snapshot */
 
 .prefs {
   display: flex;
@@ -662,8 +656,6 @@ td {
   font-size: 13px;
   color: var(--text);
 }
-
-/* Feature 5: Priority Weighting & Rankings */
 
 .priority-layout {
   display: grid;
@@ -850,8 +842,6 @@ td {
   white-space: nowrap;
   border: 0;
 }
-
-/* Footer & Responsive */
 
 footer,
 .footer {
