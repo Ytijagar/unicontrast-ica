@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Compare Universities — UniContrast</title>
+  <link rel="stylesheet" href="../css/styles.css" />
+  <link rel="stylesheet" href="../css/final-shortlist.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="../index.html">
+        <span>UC</span>
+        <div>
+          UniContrast
+          <small>Team ID 24 · ICA</small>
+        </div>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <div class="nav-group-label">Workspace</div>
+        <a href="../index.html">Home Overview</a>
+
+        <div class="nav-group-label">Feature Pages</div>
+        <a href="matrix.html">1. Contrast Matrix</a>
+        <a href="currency.html">2. Currency Converter</a>
+        <a href="country.html">3. Country Snapshot</a>
+        <a href="eligibility.html">4. Eligibility Checker</a>
+        <a href="priorities.html">5. Priority Weighting</a>
+        <a href="checklist.html">6. Readiness Checklist</a>
+        <a href="pros-cons.html">7. Pros, Cons &amp; Deals</a>
+        <a href="shortlist.html">8. Final Shortlist</a>
+        <a class="sub-link active" href="compare.html">Compare universities</a>
+        <a class="sub-link" href="choose.html">Choose &amp; save</a>
+      </nav>
+
+      <div class="owner-box">
+        <span>OF</span>
+        <div>
+          <strong>Ofass</strong>
+          <small>ID: 00000000 · Feature 8</small>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuToggle" type="button" aria-label="Toggle navigation menu">
+          &#9776;
+        </button>
+        <strong>Feature 8 · Final Shortlist</strong>
+        <span class="badge badge-teal">Owner: Ofass</span>
+      </header>
+
+      <div class="content">
+        <p class="breadcrumb">UniContrast / Final Shortlist / Compare</p>
+        <div class="page-head">
+          <div>
+            <h1 id="title">Compare your universities</h1>
+            <p class="subtitle">Compare MSc Data Science options using the same criteria and units. Add up to 4 universities.</p>
+          </div>
+          <a class="secondary-button" href="shortlist.html">Back to shortlist</a>
+        </div>
+
+        <div id="limit-msg" class="notice hidden">
+          Maximum 4 universities. Remove one below to add a different university.
+        </div>
+
+        <section class="card">
+          <div class="toolbar">
+            <strong id="count">0 of 4 universities selected</strong>
+            <div class="api-box" style="margin: 0;">
+              <div class="form-group">
+                <label for="currency">Also show tuition in (live rates)</label>
+                <select id="currency">
+                  <option value="GBP">GBP only</option>
+                  <option value="EGP">EGP</option>
+                  <option value="EUR">EUR</option>
+                  <option value="USD">USD</option>
+                  <option value="SAR">SAR</option>
+                  <option value="AED">AED</option>
+                </select>
+              </div>
+              <p class="note" id="rate-status" style="margin-top: 6px;">Loading live rates…</p>
+            </div>
+          </div>
+
+          <div id="empty-msg" class="inline-error hidden">Add at least 2 universities to compare.</div>
+
+          <div id="table-area">
+            <div class="table-wrapper">
+              <table>
+                <thead><tr id="head-row"></tr></thead>
+                <tbody id="table-body"></tbody>
+              </table>
+            </div>
+            <p class="note" style="margin-top: 10px;">¹ Lower ranking number is better. Missing information is always labelled "Not available". Rankings and tuition are illustrative.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Add from your shortlist</h2>
+          <div class="uni-grid" id="add-list"></div>
+        </section>
+
+        <section class="card summary" id="summary-box">
+          <div>
+            <p class="mini-label">Key trade-off</p>
+            <p id="trade-off" style="margin-top: 4px;"></p>
+          </div>
+          <a class="primary-button" href="choose.html">Review trade-offs &amp; choose →</a>
+        </section>
+      </div>
+
+      <footer>
+        <span>UniContrast · Team ID 24</span>
+        <span>Feature 8: Final Shortlist · Owner: Ofass</span>
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("menuToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+  </script>
+  <script src="../js/data.js"></script>
+  <script src="../js/currency.js"></script>
+  <script src="../js/compare.js"></script>
+</body>
+</html>
