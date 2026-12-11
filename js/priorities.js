@@ -31,7 +31,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const menuToggle = document.getElementById("menuToggle");
   const sidebar = document.getElementById("sidebar");
   if (menuToggle && sidebar) {
-    menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+    menuToggle.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
   }
 
   function clampWeight(val) {
@@ -51,7 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function makeQuery(weights) {
     const params = new URLSearchParams();
-    ids.forEach((id) => params.set(id, weights[id]));
+    ids.forEach((id) => params.set(id, String(weights[id])));
     return params.toString();
   }
 
@@ -63,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     ids.forEach((id) => {
       const slider = document.getElementById(id);
-      if (slider) slider.value = weights[id];
+      if (slider) slider.value = String(weights[id]);
     });
 
     function showWeightError(msg) {
@@ -120,8 +122,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const sections = [];
 
       ids.forEach((id, index) => {
-        const nextDeg = currentDeg + currentWeights[id] * 3.6;
-        if (currentWeights[id] > 0) {
+        const w = currentWeights[id] || 0;
+        const nextDeg = currentDeg + w * 3.6;
+        if (w > 0) {
           sections.push(${colors[index]} ${currentDeg}deg ${nextDeg}deg);
         }
         currentDeg = nextDeg;
@@ -153,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const clamped = clampWeight(slider.value);
-        slider.value = Math.min(clamped, Math.max(0, 100 - otherTotal));
+        slider.value = String(Math.min(clamped, Math.max(0, 100 - otherTotal)));
         updatePage();
       });
     });
@@ -163,7 +166,8 @@ document.addEventListener("DOMContentLoaded", () => {
       calculateButton.addEventListener("click", () => {
         const currentWeights = {};
         ids.forEach((id) => {
-          currentWeights[id] = clampWeight(document.getElementById(id).value);
+          const slider = document.getElementById(id);
+          currentWeights[id] = slider ? clampWeight(slider.value) : 0;
         });
         const total = Object.values(currentWeights).reduce((sum, v) => sum + v, 0);
 
@@ -181,7 +185,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (resetButton) {
       resetButton.addEventListener("click", () => {
         ids.forEach((id) => {
-          document.getElementById(id).value = defaultWeights[id];
+          const slider = document.getElementById(id);
+          if (slider) slider.value = String(defaultWeights[id]);
         });
         clearWeightError();
         updatePage();
@@ -253,7 +258,7 @@ document.addEventListener("DOMContentLoaded", () => {
               <div>
                 <span class="badge badge-teal">#${index + 1}</span>
                 <h2>${uni.name}</h2>
-                <p class="subtitle"><strong>Top strength:</strong> ${uni.strongestFactor} · ${uni.tradeOffNote}</p>
+                <p class="subtitle"><strong>Top strength:</strong> ${uni.strongestFactor} &middot; ${uni.tradeOffNote}</p>
               </div>
               <div class="match-score">
                 <strong>${uni.match}%</strong>
