@@ -95,7 +95,7 @@
             <span id="summaryText" class="subtitle" style="margin: 0;"></span>
           </div>
 
-          <div id="errorBox" class="inline-error" style="display: none;"></div>
+          <div id="errorBox" class="inline-error" role="alert" style="display: none;"></div>
 
           <div class="table-wrapper" id="tableWrap">
             <table>
@@ -167,14 +167,16 @@
     const summaryText = document.getElementById("summaryText");
 
     if (menuToggle && sidebar) {
-      menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+      menuToggle.addEventListener("click", () => {
+        sidebar.classList.toggle("open");
+      });
     }
 
-    const names = Object.keys(UNIVERSITIES);
-    names.forEach((name) => {
+    Object.keys(UNIVERSITIES).forEach((name) => {
       selectA.add(new Option(name, name));
       selectB.add(new Option(name, name));
     });
+
     selectA.value = "Cairo University";
     selectB.value = "Ain Shams University";
 
@@ -194,6 +196,7 @@
         showError("Please select two universities to compare.");
         return;
       }
+
       if (a === b) {
         showError("Please select two different universities to compare.");
         return;
