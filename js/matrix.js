@@ -46,17 +46,22 @@ const headB = document.getElementById("headB");
 const matrixBody = document.getElementById("matrixBody");
 const summaryText = document.getElementById("summaryText");
 
-if (menuToggle && sidebar) {
-  menuToggle.addEventListener("click", () => sidebar.classList.toggle("open"));
+let hasCompared = false;
+
+if (tableWrap) {
+  tableWrap.style.display = "none";
 }
 
-const names = Object.keys(UNIVERSITIES);
-names.forEach((name) => {
+if (menuToggle && sidebar) {
+  menuToggle.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+  });
+}
+
+Object.keys(UNIVERSITIES).forEach((name) => {
   selectA.add(new Option(name, name));
   selectB.add(new Option(name, name));
 });
-selectA.value = "Cairo University";
-selectB.value = "Ain Shams University";
 
 function showError(msg) {
   errorBox.textContent = msg;
@@ -74,11 +79,13 @@ function renderMatrix() {
     showError("Please select two universities to compare.");
     return;
   }
+
   if (a === b) {
     showError("Please select two different universities to compare.");
     return;
   }
 
+  hasCompared = true;
   errorBox.style.display = "none";
   tableWrap.style.display = "block";
   headA.textContent = a;
@@ -127,8 +134,9 @@ function renderMatrix() {
 }
 
 compareBtn.addEventListener("click", renderMatrix);
-selectA.addEventListener("change", renderMatrix);
-selectB.addEventListener("change", renderMatrix);
-contrastsOnly.addEventListener("change", renderMatrix);
 
-renderMatrix();
+contrastsOnly.addEventListener("change", () => {
+  if (hasCompared) {
+    renderMatrix();
+  }
+});
